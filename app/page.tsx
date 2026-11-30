@@ -9,7 +9,7 @@ import ProcessTimeline from './components/ProcessTimeline';
 import FactoryGallery from './components/FactoryGallery';
 
 export const metadata = pageMeta({
-  title: 'Plastic Injection Moulding Manufacturer in Parwanoo, Himachal Pradesh | AD Polymers',
+  title: 'AD Polymers | Plastic Injection Moulding Manufacturer, Parwanoo, HP',
   description:
     'Precision small-part plastic injection moulding in Parwanoo, HP since 2009: glass-filled nylon, POM, PC & SAN parts, insert moulding and in-house tooling for Maruti Suzuki, Aquaguard & Ozone supply chains.',
   path: '/',
