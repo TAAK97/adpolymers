@@ -9,7 +9,9 @@ export default function JsonLd() {
         '@type': ['Organization', 'LocalBusiness'],
         '@id': ORG_ID,
         name: SITE.name,
+        alternateName: SITE.alternateNames,
         url: SITE.url,
+        ...(SITE.profiles.length ? { sameAs: SITE.profiles } : {}),
         logo: `${SITE.url}/logo.png`,
         image: `${SITE.url}/og-image.png`,
         description:
@@ -47,8 +49,9 @@ export default function JsonLd() {
       {
         '@type': 'WebSite',
         '@id': `${SITE.url}/#website`,
-        url: SITE.url,
+        url: `${SITE.url}/`,
         name: SITE.name,
+        alternateName: SITE.alternateNames,
         inLanguage: 'en-IN',
         publisher: { '@id': ORG_ID },
       },
