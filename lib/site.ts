@@ -5,7 +5,7 @@ export const SITE = {
   // Other ways people search for the brand (helps Google show "AD Polymers" as the site name).
   alternateNames: ['ADPolymers', 'adpolymers', 'adpolymers.in', 'AD Polymers Parwanoo'],
   // Official profiles (Google Business Profile, LinkedIn, IndiaMART, JustDial...). Add each URL here once it exists.
-  profiles: [] as string[],
+  profiles: ['https://www.indiamart.com/indo-plast-product/'] as string[],
   url: 'https://www.adpolymers.in',
   tagline: 'Precision Small-Part Injection Moulding',
   founded: '2009',
