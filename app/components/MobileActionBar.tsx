@@ -6,7 +6,7 @@ import { SITE, waLink } from '@/lib/site';
 export default function MobileActionBar() {
   const item = 'flex flex-1 flex-col items-center justify-center gap-1 py-2.5 text-[11px] font-semibold';
   return (
-    <nav aria-label="Quick contact" className="lg:hidden fixed bottom-0 inset-x-0 z-50 flex border-t border-slate-800 bg-slate-950/95 backdrop-blur-md pb-[env(safe-area-inset-bottom)]">
+    <nav aria-label="Quick contact" className="lg:hidden fixed bottom-0 inset-x-0 z-50 flex border-t border-slate-800 bg-slate-950 pb-[env(safe-area-inset-bottom)]">
       <a href={SITE.phoneHref} className={`${item} text-slate-200`}>
         <Phone className="w-5 h-5 text-cyan-400" /> Call
       </a>

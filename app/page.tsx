@@ -28,13 +28,13 @@ export default function Home() {
     <main className="bg-slate-950 text-slate-100">
       {/* Hero: message left, live 3D part right */}
       <section className="relative pt-16 pb-20 lg:pt-24 lg:pb-28 overflow-hidden border-b border-slate-800/80">
-        <div className="absolute top-1/4 left-1/3 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-gradient-to-tr from-blue-600/25 to-cyan-400/20 blur-[150px] pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_45%_at_30%_25%,rgba(37,99,235,0.22),rgba(34,211,238,0.08)_45%,transparent_75%)] pointer-events-none" />
         <div className="absolute inset-0 bg-tech-grid bg-radial-mask opacity-40 pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-6 relative z-10 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div className="text-center lg:text-left">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-slate-900/90 border border-cyan-500/30 rounded-full mb-6 shadow-[0_0_15px_rgba(34,211,238,0.15)]">
-              <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-cyan-400 motion-safe:animate-pulse" />
               <span className="text-xs font-mono font-bold uppercase tracking-widest text-cyan-300">
                 {`Parwanoo, HP • Since ${SITE.founded} • Tier-1 Supplier`}
               </span>
@@ -42,7 +42,7 @@ export default function Home() {
 
             <h1 className="text-5xl sm:text-6xl xl:text-7xl font-black tracking-tight leading-[1.05] text-white mb-6">
               Precision Small-Part{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-500 drop-shadow-[0_0_35px_rgba(34,211,238,0.35)]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-500">
                 Injection Moulding.
               </span>
             </h1>
@@ -164,7 +164,7 @@ export default function Home() {
       {/* Instant Quote tools band */}
       <section className="max-w-7xl mx-auto px-6 pb-24">
         <div className="relative overflow-hidden rounded-3xl border border-cyan-500/30 bg-gradient-to-br from-slate-900 to-slate-950 p-10 md:p-14">
-          <div className="absolute -right-24 -top-24 w-96 h-96 bg-cyan-500/20 blur-[120px] pointer-events-none" />
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_100%_0%,rgba(6,182,212,0.22),transparent_45%)] pointer-events-none" />
           <span className="text-xs font-mono font-bold uppercase tracking-widest text-cyan-400">New · Free Engineering Tools</span>
           <h2 className="text-3xl md:text-4xl font-black text-white mt-2 mb-4 max-w-2xl">Upload your 3D part. Get an instant estimate.</h2>
           <p className="text-slate-400 max-w-2xl mb-8">Drop an STL file to see part weight, the machine tonnage it needs, cycle time and an indicative unit price in seconds. Your CAD never leaves your device.</p>
