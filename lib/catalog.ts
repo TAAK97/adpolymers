@@ -211,6 +211,22 @@ export const INDUSTRIES: Industry[] = [
     ],
   },
   {
+    slug: 'pharmaceutical-measuring-caps',
+    name: 'Pharma Packaging',
+    title: 'PP Measuring Caps & Spoons Manufacturer – 10 ml, 15 ml | Parwanoo',
+    description: 'Polypropylene measuring caps (10 ml / 25 mm, 15 ml / 28 mm) and measuring spoons for syrup and liquid pharma bottles. Custom sizes, colours and markings. AD Polymers, Parwanoo, HP.',
+    h1: 'PP Measuring Caps & Spoons for Liquid Medicines',
+    intro: 'AD Polymers moulds polypropylene measuring caps and spoons for syrup, suspension and other liquid-medicine bottles, supplied to pharma and healthcare packers. Standard sizes are ready to supply, and sizes, colours and graduation markings can be customised to your bottle and dose.',
+    parts: ['PP measuring cap 10 ml for 25 mm closures', 'PP measuring cap 15 ml for 28 mm closures', 'PP measuring spoons', 'Custom-volume measuring cups', 'Custom colours and graduation markings'],
+    materials: ['PP (polypropylene)'],
+    quality: ['Consistent volume from cavity to cavity', 'Clean, burr-free rims', 'Custom packing in boxes from our own corrugated unit'],
+    faqs: [
+      { q: 'Which measuring cap sizes do you make?', a: 'Standard sizes include a 10 ml cap for 25 mm closures and a 15 ml cap for 28 mm closures, plus measuring spoons. Other volumes, neck sizes, colours and markings can be made to your specification.' },
+      { q: 'What material are your measuring caps made from?', a: 'Our measuring caps and spoons are moulded in polypropylene (PP), which is light, tough and resistant to most liquid formulations.' },
+      { q: 'Can you match a measuring cap to my bottle?', a: 'Yes. Share your bottle and closure size, the dose volume and any marking you need, and we will advise on an existing size or a custom mould.' },
+    ],
+  },
+  {
     slug: 'consumer-goods',
     name: 'Consumer Goods',
     title: 'Consumer Product Plastic Parts – Contract Injection Moulding',
