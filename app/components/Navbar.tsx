@@ -19,7 +19,7 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80 sticky top-0 z-50">
+    <header className="bg-slate-950 border-b border-slate-800/80 sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
         {/* SVG High-Tech Logo */}
         <Link href="/" className="flex items-center gap-3.5 group">
