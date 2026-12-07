@@ -7,7 +7,7 @@ import { ORG_ID, SITE } from '@/lib/site';
 import { Breadcrumbs, CtaBand, PageHeader, StructuredData } from '../components/PageParts';
 
 export const metadata = pageMeta({
-  title: 'About AD Polymers – Injection Moulding in Parwanoo Since 2009',
+  title: 'About AD Polymers – Injection Moulding in Parwanoo Since 2010',
   description: `AD Polymers started in ${SITE.founded} in Parwanoo, Himachal Pradesh with one injection moulding machine. Today: ${SITE.machines} machines, in-house tooling and our own corrugated box unit, supplying Maruti Suzuki, Aquaguard and Ozone supply chains.`,
   path: '/about',
 });

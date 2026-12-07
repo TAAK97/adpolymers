@@ -12,7 +12,7 @@ export const SERVICES: Service[] = [
     slug: 'plastic-injection-moulding',
     name: 'Custom Plastic Injection Moulding',
     title: 'Custom Plastic Injection Moulding Manufacturer in Parwanoo, HP',
-    description: 'Precision small-part plastic injection moulding (0.5–250 g) in engineering plastics — PA66-GF, PC, POM, ABS, PP, SAN. Tier-1 supplier to Indian OEMs since 2009.',
+    description: 'Precision small-part plastic injection moulding (0.5–250 g) in engineering plastics — PA66-GF, PC, POM, ABS, PP, SAN. Tier-1 supplier to Indian OEMs since 2010.',
     h1: 'Custom Plastic Injection Moulding',
     intro: 'AD Polymers moulds high-tolerance small plastic components — from 0.5 g clips to 250 g housings — for automotive, water-filtration and hardware OEMs. We run multi-cavity tools on automated machines with robotic part extraction, so every batch is consistent from the first shot to the millionth.',
     points: [

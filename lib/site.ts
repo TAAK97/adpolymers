@@ -8,7 +8,7 @@ export const SITE = {
   profiles: ['https://www.indiamart.com/indo-plast-product/'] as string[],
   url: 'https://www.adpolymers.in',
   tagline: 'Precision Small-Part Injection Moulding',
-  founded: '2009',
+  founded: '2010',
   city: 'Parwanoo',
   state: 'Himachal Pradesh',
   country: 'IN',
