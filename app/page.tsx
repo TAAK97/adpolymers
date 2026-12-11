@@ -11,7 +11,7 @@ import FactoryGallery from './components/FactoryGallery';
 export const metadata = pageMeta({
   title: 'AD Polymers | Plastic Injection Moulding Manufacturer, Parwanoo, HP',
   description:
-    'Precision small-part plastic injection moulding in Parwanoo, HP since 2009: glass-filled nylon, POM, PC & SAN parts, insert moulding and in-house tooling for Maruti Suzuki, Aquaguard & Ozone supply chains.',
+    'Precision small-part plastic injection moulding in Parwanoo, HP since 2010: glass-filled nylon, POM, PC & SAN parts, insert moulding and in-house tooling for Maruti Suzuki, Aquaguard & Ozone supply chains.',
   path: '/',
   absoluteTitle: true,
 });
