@@ -4,8 +4,8 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { EST, clampTons, fmt, matById, pickMachine } from '@/lib/estimator';
 
-const input = 'mt-1.5 block w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-cyan-500 focus:outline-none';
-const label = 'block text-xs font-semibold text-slate-300';
+const input = 'mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none';
+const label = 'block text-xs font-semibold text-slate-700';
 
 export default function TonnageCalculator() {
   const [mode, setMode] = useState<'dim' | 'area'>('dim');
@@ -23,8 +23,8 @@ export default function TonnageCalculator() {
 
   return (
     <div className="grid md:grid-cols-2 gap-8 items-start">
-      <form onSubmit={(e) => e.preventDefault()} className="space-y-4 p-6 rounded-2xl border border-slate-800 bg-slate-900/60">
-        <fieldset className="flex flex-wrap gap-5 text-sm text-slate-300">
+      <form onSubmit={(e) => e.preventDefault()} className="space-y-4 p-6 rounded-2xl border border-slate-200 bg-white">
+        <fieldset className="flex flex-wrap gap-5 text-sm text-slate-700">
           <legend className={`${label} mb-2`}>Enter part size as</legend>
           <label className="flex items-center gap-2"><input type="radio" checked={mode === 'dim'} onChange={() => setMode('dim')} /> Length × width</label>
           <label className="flex items-center gap-2"><input type="radio" checked={mode === 'area'} onChange={() => setMode('area')} /> Projected area</label>
@@ -54,17 +54,17 @@ export default function TonnageCalculator() {
         </label>
       </form>
 
-      <div className="p-6 rounded-2xl border border-slate-800 bg-slate-900/80">
-        <h2 className="text-lg font-bold text-white mb-3">Result</h2>
+      <div className="p-6 rounded-2xl border border-slate-200 bg-white">
+        <h2 className="text-lg font-bold text-slate-900 mb-3">Result</h2>
         {[
           ['Total projected area', `${fmt(perPart * (cav || 1), 1)} cm²`],
           ['Material factor', `${fmt(m.clamp, 2)} t/cm² (${fmt(m.clamp * 6.4516, 1)} t/in²)`],
         ].map(([k, v]) => (
-          <div key={k} className="flex justify-between py-2.5 border-b border-slate-800/80 text-sm"><span className="text-slate-400">{k}</span><span className="font-semibold text-white">{v}</span></div>
+          <div key={k} className="flex justify-between py-2.5 border-b border-slate-200 text-sm"><span className="text-slate-600">{k}</span><span className="font-semibold text-slate-900">{v}</span></div>
         ))}
-        <div className="flex justify-between py-3 border-b border-slate-800/80"><span className="text-slate-400 text-sm">Clamping force required</span><span className="text-2xl font-black text-cyan-400">{fmt(tons, 1)} T</span></div>
-        <div className="flex justify-between py-3"><span className="text-slate-400 text-sm">Recommended machine</span><span className="text-2xl font-black text-white">{machine ? `${machine} T` : `${EST.machineSizes[EST.machineSizes.length - 1]} T+`}</span></div>
-        <Link href="/tools/instant-quote" className="mt-4 block text-center bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold py-3 rounded-xl transition">
+        <div className="flex justify-between py-3 border-b border-slate-200"><span className="text-slate-600 text-sm">Clamping force required</span><span className="text-2xl font-black text-blue-700">{fmt(tons, 1)} T</span></div>
+        <div className="flex justify-between py-3"><span className="text-slate-600 text-sm">Recommended machine</span><span className="text-2xl font-black text-slate-900">{machine ? `${machine} T` : `${EST.machineSizes[EST.machineSizes.length - 1]} T+`}</span></div>
+        <Link href="/tools/instant-quote" className="mt-4 block text-center bg-blue-700 hover:bg-blue-800 text-white font-extrabold py-3 rounded-xl transition">
           Get a full estimate from your 3D file
         </Link>
       </div>

@@ -19,17 +19,23 @@ export default function HeroPart() {
 
   return (
     <figure className="relative">
-      <div className="relative aspect-square rounded-3xl border border-slate-800 bg-slate-900/50 bg-tech-grid overflow-hidden shadow-[0_0_60px_rgba(34,211,238,0.12)]">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(34,211,238,0.18),transparent_60%)] pointer-events-none" />
+      <div className="relative aspect-square rounded-2xl border border-slate-200 bg-gradient-to-b from-white to-slate-50 overflow-hidden shadow-xl shadow-slate-900/5">
+        <div className="absolute inset-0 bg-tech-grid pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(37,99,235,0.10),transparent_62%)] pointer-events-none" />
         <canvas ref={canvasRef} className="absolute inset-0 w-full h-full touch-none cursor-grab" aria-label="3D model of a flanged plastic bushing" />
-        <span className="absolute top-4 left-4 text-[11px] font-mono uppercase tracking-widest text-cyan-300 bg-slate-950/70 border border-cyan-500/20 rounded-md px-2.5 py-1">
+        <span className="absolute top-4 left-4 text-xs font-medium text-slate-600 bg-white/90 border border-slate-200 rounded-md px-2.5 py-1 shadow-sm">
           Live 3D · drag to rotate
         </span>
+        <div className="absolute bottom-4 inset-x-4 flex flex-wrap gap-2 text-xs">
+          <span className="bg-white/95 border border-slate-200 rounded-md px-2.5 py-1.5 shadow-sm"><b className="text-slate-900">POM</b> <span className="text-slate-500">acetal</span></span>
+          <span className="bg-white/95 border border-slate-200 rounded-md px-2.5 py-1.5 shadow-sm"><b className="text-slate-900">0.5–250 g</b> <span className="text-slate-500">part range</span></span>
+          <span className="bg-white/95 border border-slate-200 rounded-md px-2.5 py-1.5 shadow-sm"><b className="text-slate-900">Multi-cavity</b> <span className="text-slate-500">tool</span></span>
+        </div>
       </div>
-      <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-slate-400">
+      <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-2 text-sm text-slate-500">
         <span>Example: flanged POM bushing</span>
-        <Link href="/tools/instant-quote" className="text-cyan-400 font-semibold hover:underline">
-          Upload your own part &rarr;
+        <Link href="/tools/instant-quote" className="text-blue-700 font-semibold hover:underline">
+          Get an estimate for your part &rarr;
         </Link>
       </figcaption>
     </figure>

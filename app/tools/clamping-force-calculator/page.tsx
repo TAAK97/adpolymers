@@ -26,17 +26,17 @@ export default function TonnagePage() {
       <Breadcrumbs crumbs={[{ name: 'Home', path: '/' }, { name: 'Tools', path: '/tools' }, { name: 'Tonnage Calculator', path: '/tools/clamping-force-calculator' }]} />
       <PageHeader eyebrow="Free Tool" title="Injection Moulding Clamping Force (Tonnage) Calculator" lead="Calculate the clamping force your part needs and the injection moulding machine size to choose — by material, projected area and number of cavities." />
       <section className="max-w-7xl mx-auto px-6 pb-8"><TonnageCalculator /></section>
-      <section className="max-w-4xl mx-auto px-6 pt-12 text-slate-400 text-sm leading-relaxed space-y-4">
-        <h2 className="text-2xl font-bold text-white">Clamping force formula</h2>
-        <p className="font-mono text-cyan-300 bg-slate-900/60 border border-slate-800 rounded-lg p-4">Clamping force (T) = Projected area (cm²) × Cavities × Material factor (T/cm²) × Safety factor</p>
-        <p>Include the runner area for cold-runner moulds. For a rectangular part the projected area is simply length × width; for complex shapes, use the outline seen from the mould-opening direction — or let our <Link className="text-cyan-400 hover:underline" href="/tools/instant-quote">instant estimator</Link> calculate it from your STL file.</p>
-        <h2 className="text-2xl font-bold text-white pt-4">Clamping factors by material</h2>
+      <section className="max-w-4xl mx-auto px-6 pt-12 text-slate-600 text-sm leading-relaxed space-y-4">
+        <h2 className="text-2xl font-bold text-slate-900">Clamping force formula</h2>
+        <p className="font-mono text-blue-700 bg-white border border-slate-200 rounded-lg p-4">Clamping force (T) = Projected area (cm²) × Cavities × Material factor (T/cm²) × Safety factor</p>
+        <p>Include the runner area for cold-runner moulds. For a rectangular part the projected area is simply length × width; for complex shapes, use the outline seen from the mould-opening direction — or let our <Link className="text-blue-700 hover:underline" href="/tools/instant-quote">instant estimator</Link> calculate it from your STL file.</p>
+        <h2 className="text-2xl font-bold text-slate-900 pt-4">Clamping factors by material</h2>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
-            <thead><tr className="text-slate-200 border-b border-slate-700"><th className="py-2 pr-4">Material</th><th className="py-2 pr-4">T/cm²</th><th className="py-2">T/in²</th></tr></thead>
+            <thead><tr className="text-slate-800 border-b border-slate-300"><th className="py-2 pr-4">Material</th><th className="py-2 pr-4">T/cm²</th><th className="py-2">T/in²</th></tr></thead>
             <tbody>
               {EST.materials.map((m) => (
-                <tr key={m.id} className="border-b border-slate-800"><td className="py-2 pr-4 text-slate-300">{m.name}</td><td className="py-2 pr-4">{m.clamp.toFixed(2)}</td><td className="py-2">{(m.clamp * 6.4516).toFixed(1)}</td></tr>
+                <tr key={m.id} className="border-b border-slate-200"><td className="py-2 pr-4 text-slate-700">{m.name}</td><td className="py-2 pr-4">{m.clamp.toFixed(2)}</td><td className="py-2">{(m.clamp * 6.4516).toFixed(1)}</td></tr>
               ))}
             </tbody>
           </table>

@@ -36,10 +36,10 @@ export default function AboutPage() {
 
       <section className="max-w-7xl mx-auto px-6 pb-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {facts.map((f) => (
-          <div key={f.label} className="p-5 rounded-2xl bg-slate-900/60 border border-slate-800">
-            <f.icon className="w-5 h-5 text-cyan-400 mb-3" />
-            <p className="text-[11px] font-mono uppercase tracking-widest text-slate-500">{f.label}</p>
-            <p className="text-lg font-bold text-white mt-1">{f.value}</p>
+          <div key={f.label} className="p-5 rounded-2xl bg-white border border-slate-200">
+            <f.icon className="w-5 h-5 text-blue-700 mb-3" />
+            <p className="text-[11px] uppercase tracking-widest text-slate-500">{f.label}</p>
+            <p className="text-lg font-bold text-slate-900 mt-1">{f.value}</p>
           </div>
         ))}
       </section>
@@ -72,13 +72,13 @@ export default function AboutPage() {
       </section>
 
       <section className="max-w-4xl mx-auto px-6 pb-16">
-        <h2 className="text-2xl font-bold text-white mb-6">Our team</h2>
+        <h2 className="text-2xl font-bold text-slate-900 mb-6">Our team</h2>
         {AUTHORS.map((a) => (
-          <div key={a.slug} id={a.slug} className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 scroll-mt-28">
-            <p className="text-lg font-bold text-white">{a.name}</p>
-            <p className="text-xs font-mono uppercase tracking-widest text-cyan-400 mb-3">{a.role}</p>
-            <p className="text-sm text-slate-400 leading-relaxed">{a.bio}</p>
-            <Link href="/blog" className="inline-block mt-4 text-cyan-400 text-xs font-bold font-mono">Articles by {a.name} &rarr;</Link>
+          <div key={a.slug} id={a.slug} className="p-6 rounded-2xl bg-white border border-slate-200 scroll-mt-28">
+            <p className="text-lg font-bold text-slate-900">{a.name}</p>
+            <p className="text-xs uppercase tracking-widest text-blue-700 mb-3">{a.role}</p>
+            <p className="text-sm text-slate-600 leading-relaxed">{a.bio}</p>
+            <Link href="/blog" className="inline-block mt-4 text-blue-700 text-xs font-bold">Articles by {a.name} &rarr;</Link>
           </div>
         ))}
       </section>

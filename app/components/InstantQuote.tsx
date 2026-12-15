@@ -7,8 +7,8 @@ import { SITE } from '@/lib/site';
 import { useMeshViewer } from '@/lib/useMeshViewer';
 
 
-const input = 'mt-1.5 block w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2.5 text-sm text-white focus:border-cyan-500 focus:outline-none';
-const label = 'block text-xs font-semibold text-slate-300';
+const input = 'mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none';
+const label = 'block text-xs font-semibold text-slate-700';
 
 export default function InstantQuote() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -81,9 +81,9 @@ export default function InstantQuote() {
 
   const r = result?.r;
   const row = (k: string, v: React.ReactNode) => (
-    <div className="flex justify-between gap-4 py-2.5 border-b border-slate-800/80 text-sm">
-      <span className="text-slate-400">{k}</span>
-      <span className="font-semibold text-white text-right">{v}</span>
+    <div className="flex justify-between gap-4 py-2.5 border-b border-slate-200 text-sm">
+      <span className="text-slate-600">{k}</span>
+      <span className="font-semibold text-slate-900 text-right">{v}</span>
     </div>
   );
 
@@ -95,24 +95,24 @@ export default function InstantQuote() {
           onDragOver={(e) => { e.preventDefault(); setOver(true); }}
           onDragLeave={() => setOver(false)}
           onDrop={(e) => { e.preventDefault(); setOver(false); load(e.dataTransfer.files[0]); }}
-          className={`relative block aspect-[4/3] rounded-2xl border-2 ${tris ? 'border-solid cursor-grab' : 'border-dashed cursor-pointer'} ${over ? 'border-cyan-400 bg-cyan-950/30' : 'border-slate-700 bg-slate-900/60'} overflow-hidden bg-tech-grid`}
+          className={`relative block aspect-[4/3] rounded-2xl border-2 ${tris ? 'border-solid cursor-grab' : 'border-dashed cursor-pointer'} ${over ? 'border-blue-600 bg-blue-50' : 'border-slate-300 bg-white'} overflow-hidden bg-tech-grid`}
         >
           <input id="iq-file" type="file" accept=".stl,model/stl" className="hidden" onChange={(e) => load(e.target.files?.[0])} />
           <canvas ref={canvasRef} className="absolute inset-0 w-full h-full touch-none" aria-label="3D preview of your part" />
           {!tris && (
-            <span className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 text-slate-400">
-              <Upload className="w-10 h-10 text-cyan-400 mb-3" />
-              <strong className="text-white text-lg">Drop your STL file here</strong>
+            <span className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 text-slate-600">
+              <Upload className="w-10 h-10 text-blue-700 mb-3" />
+              <strong className="text-slate-900 text-lg">Drop your STL file here</strong>
               <span className="text-sm">or tap to choose · processed in your browser, never uploaded</span>
             </span>
           )}
         </label>
         <p className="text-xs font-mono text-slate-500">
           {fileName && `${fileName} · ${geo?.tris.toLocaleString('en-IN')} triangles · drag to rotate`}
-          {error && <span className="text-red-400">{error}</span>}
+          {error && <span className="text-red-600">{error}</span>}
         </p>
 
-        <div className="grid sm:grid-cols-2 gap-4 p-6 rounded-2xl border border-slate-800 bg-slate-900/60">
+        <div className="grid sm:grid-cols-2 gap-4 p-6 rounded-2xl border border-slate-200 bg-white">
           <label className={label}>Material
             <select className={input} value={matId} onChange={(e) => setMatId(e.target.value)}>
               {EST.materials.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
@@ -147,8 +147,8 @@ export default function InstantQuote() {
         </div>
       </div>
 
-      <div className="lg:col-span-2 p-6 rounded-2xl border border-slate-800 bg-slate-900/80 lg:sticky lg:top-24">
-        <h2 className="text-lg font-bold text-white mb-2">Part analysis</h2>
+      <div className="lg:col-span-2 p-6 rounded-2xl border border-slate-200 bg-white lg:sticky lg:top-24">
+        <h2 className="text-lg font-bold text-slate-900 mb-2">Part analysis</h2>
         {row('Size', geo ? geo.size.map((v) => fmt(v, 1)).join(' × ') + ' mm' : '—')}
         {row('Volume', result ? fmt(result.o.volCm3, 2) + ' cm³' : '—')}
         {row('Part weight', r ? fmt(r.partG, 1) + ' g' : '—')}
@@ -159,10 +159,10 @@ export default function InstantQuote() {
         {row('Est. cycle time', r ? `~${fmt(r.cycle, 0)} s` : '—')}
         {row('Output', r ? fmt(r.partsPerHour, 0) + ' parts/hr' : '—')}
         {r?.overShot && (
-          <p className="mt-3 flex gap-2 text-xs text-amber-300"><AlertTriangle className="w-4 h-4 shrink-0" /> Shot weight is above our {EST.maxShotG} g sweet spot — reduce cavities or contact us.</p>
+          <p className="mt-3 flex gap-2 text-xs text-amber-700"><AlertTriangle className="w-4 h-4 shrink-0" /> Shot weight is above our {EST.maxShotG} g sweet spot — reduce cavities or contact us.</p>
         )}
 
-        <h2 className="text-lg font-bold text-white mt-6 mb-2">Indicative pricing</h2>
+        <h2 className="text-lg font-bold text-slate-900 mt-6 mb-2">Indicative pricing</h2>
         <div className={unlocked ? '' : 'blur-sm select-none pointer-events-none'} aria-hidden={!unlocked}>
           {row('Unit price', r?.unitLow ? `${inr(r.unitLow)} – ${inr(r.unitHigh ?? 0)}` : '—')}
           {row('Annual spend', r?.unitLow && qty ? `${inr(r.unitLow * qty)} – ${inr((r.unitHigh ?? 0) * qty)}` : '—')}
@@ -170,18 +170,18 @@ export default function InstantQuote() {
         </div>
 
         {!unlocked ? (
-          <form onSubmit={submit} className="mt-4 space-y-3 p-4 rounded-xl border border-cyan-500/20 bg-slate-950/60">
-            <p className="flex items-center gap-2 text-sm font-semibold text-white"><Lock className="w-4 h-4 text-cyan-400" /> See your price estimate</p>
+          <form onSubmit={submit} className="mt-4 space-y-3 p-4 rounded-xl border border-blue-200 bg-white">
+            <p className="flex items-center gap-2 text-sm font-semibold text-slate-900"><Lock className="w-4 h-4 text-blue-700" /> See your price estimate</p>
             <input required className={input} placeholder="Your name*" autoComplete="name" value={lead.fullName} onChange={(e) => setLead({ ...lead, fullName: e.target.value })} />
             <input required className={input} type="tel" placeholder="Phone / WhatsApp*" autoComplete="tel" value={lead.phone} onChange={(e) => setLead({ ...lead, phone: e.target.value })} />
             <input required className={input} type="email" placeholder="Work email*" autoComplete="email" value={lead.email} onChange={(e) => setLead({ ...lead, email: e.target.value })} />
             <input className={input} placeholder="Company" autoComplete="organization" value={lead.company} onChange={(e) => setLead({ ...lead, company: e.target.value })} />
-            <button disabled={!result || sending} className="w-full bg-gradient-to-r from-cyan-500 to-blue-600 disabled:opacity-40 text-slate-950 font-black py-3 rounded-lg">
+            <button disabled={!result || sending} className="w-full bg-blue-700 disabled:opacity-40 text-white font-black py-3 rounded-lg">
               {result ? (sending ? 'Calculating…' : 'Show my estimate') : 'Upload an STL first'}
             </button>
           </form>
         ) : (
-          <p className="mt-4 flex gap-2 text-sm text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 rounded-lg p-3">
+          <p className="mt-4 flex gap-2 text-sm text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg p-3">
             <CheckCircle2 className="w-5 h-5 shrink-0" />
             <span>Thanks! Our engineers will review your part and send a firm quote. For the fastest response, email your STEP file to <a className="underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>.</span>
           </p>

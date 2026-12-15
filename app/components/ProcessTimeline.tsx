@@ -1,4 +1,5 @@
 import { FileUp, SearchCheck, Wrench, PackageCheck, Factory, Truck } from 'lucide-react';
+import { SectionHeading } from './PageParts';
 
 const STEPS = [
   { icon: FileUp, title: 'Share your part', text: 'STEP file, drawing or sample, with material, colour and annual quantity.' },
@@ -11,25 +12,25 @@ const STEPS = [
 
 export default function ProcessTimeline() {
   return (
-    <section className="max-w-7xl mx-auto px-6 py-24">
-      <div className="text-center max-w-2xl mx-auto mb-14">
-        <span className="text-xs font-mono font-bold uppercase tracking-widest text-cyan-400">How we work</span>
-        <h2 className="text-3xl font-bold text-white mt-2">From drawing to dispatch, under one roof</h2>
-      </div>
-      <div className="relative">
-      <div aria-hidden className="hidden lg:block absolute top-6 left-[8%] right-[8%] h-px bg-gradient-to-r from-cyan-500/0 via-cyan-500/40 to-cyan-500/0" />
-      <ol className="relative grid sm:grid-cols-2 lg:grid-cols-6 gap-6">
-        {STEPS.map((s, i) => (
-          <li key={s.title} className="reveal relative text-center lg:px-1">
-            <div className="mx-auto w-12 h-12 rounded-xl bg-slate-950 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shadow-[0_0_20px_rgba(34,211,238,0.15)]">
-              <s.icon className="w-5 h-5" />
-            </div>
-            <p className="mt-4 text-[11px] font-mono text-slate-500">STEP {i + 1}</p>
-            <h3 className="mt-1 font-bold text-white">{s.title}</h3>
-            <p className="mt-2 text-sm text-slate-400 leading-relaxed">{s.text}</p>
-          </li>
-        ))}
-      </ol>
+    <section className="bg-slate-50 border-y border-slate-200">
+      <div className="max-w-7xl mx-auto px-6 py-20 lg:py-24">
+        <SectionHeading eyebrow="How we work" title="From drawing to dispatch, under one roof" lead="One team handles your part end to end, so there are no hand-offs between a toolmaker, a moulder and a packer." center />
+        <ol className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {STEPS.map((s, i) => (
+            <li key={s.title} className="reveal card p-6 flex gap-4">
+              <div className="relative shrink-0">
+                <div className="w-11 h-11 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-700">
+                  <s.icon className="w-5 h-5" />
+                </div>
+              </div>
+              <div>
+                <p className="text-xs font-semibold text-blue-700">Step {i + 1}</p>
+                <h3 className="mt-0.5 font-bold text-slate-900">{s.title}</h3>
+                <p className="mt-1.5 text-sm text-slate-600 leading-relaxed">{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

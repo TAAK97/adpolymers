@@ -31,10 +31,10 @@ export default function InstantQuotePage() {
       <section className="max-w-7xl mx-auto px-6 pb-8">
         <InstantQuote />
       </section>
-      <section className="max-w-4xl mx-auto px-6 pt-12 text-slate-400 text-sm leading-relaxed space-y-4">
-        <h2 className="text-2xl font-bold text-white">How the estimate works</h2>
+      <section className="max-w-4xl mx-auto px-6 pt-12 text-slate-600 text-sm leading-relaxed space-y-4">
+        <h2 className="text-2xl font-bold text-slate-900">How the estimate works</h2>
         <p>We read the triangle mesh of your STL file to calculate the part’s volume and its projected area in the mould-opening direction. Volume × material density gives part weight. Projected area × cavities × the material’s clamping factor gives the clamping force, which decides the machine size. Cooling time scales with the square of wall thickness, which drives cycle time and output per hour. Material cost, machine-hour rate and cycle time together give the indicative unit price.</p>
-        <p>Want to check tonnage by hand? Use the <Link className="text-cyan-400 hover:underline" href="/tools/clamping-force-calculator">clamping force calculator</Link> or compare resins in our <Link className="text-cyan-400 hover:underline" href="/materials">materials guide</Link>.</p>
+        <p>Want to check tonnage by hand? Use the <Link className="text-blue-700 hover:underline" href="/tools/clamping-force-calculator">clamping force calculator</Link> or compare resins in our <Link className="text-blue-700 hover:underline" href="/materials">materials guide</Link>.</p>
       </section>
       <FaqSection faqs={faqs} />
     </main>
