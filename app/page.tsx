@@ -14,6 +14,8 @@ import HeroPart from './components/HeroPart';
 import ProcessTimeline from './components/ProcessTimeline';
 import FactoryGallery from './components/FactoryGallery';
 import ProjectCard from './components/ProjectCard';
+import ProductPhotos from './components/ProductPhotos';
+import { PRODUCT_PHOTOS } from '@/lib/products';
 
 export const metadata = pageMeta({
   title: 'AD Polymers | Plastic Injection Moulding Manufacturer, Parwanoo, HP',
@@ -131,6 +133,19 @@ export default function Home() {
           ))}
         </dl>
       </section>
+
+      {/* ───────── Real parts ───────── */}
+      {PRODUCT_PHOTOS.length > 0 && (
+        <section className="max-w-7xl mx-auto px-6 pt-20 lg:pt-24">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-10 lg:mb-12">
+            <SectionHeading eyebrow="Made in our plant" title="Parts we mould" lead="A few of the components that come off our machines in Parwanoo." flush />
+            <Link href="/contact" className="shrink-0 inline-flex items-center gap-1 font-semibold text-blue-700 hover:underline">
+              Get a quote for a similar part <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+          <ProductPhotos photos={PRODUCT_PHOTOS} />
+        </section>
+      )}
 
       {/* ───────── Clients ───────── */}
       <section className="max-w-7xl mx-auto px-6 py-20 lg:py-24">

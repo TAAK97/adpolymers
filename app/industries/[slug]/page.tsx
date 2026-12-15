@@ -5,6 +5,8 @@ import { INDUSTRIES, findIndustry } from '@/lib/catalog';
 import { getAllProjects } from '@/lib/projects';
 import { pageMeta, serviceSchema } from '@/lib/seo';
 import { Breadcrumbs, CheckList, CtaBand, FaqSection, PageHeader, StructuredData } from '../../components/PageParts';
+import ProductPhotos from '../../components/ProductPhotos';
+import { PRODUCT_PHOTOS } from '@/lib/products';
 import ProjectCard from '../../components/ProjectCard';
 
 type Props = { params: Promise<{ slug: string }> };
@@ -26,6 +28,7 @@ export default async function IndustryPage({ params }: Props) {
   if (!ind) notFound();
   const path = `/industries/${ind.slug}`;
   const projects = getAllProjects().filter((p) => p.industry === ind.slug);
+  const photos = PRODUCT_PHOTOS.filter((p) => p.industry === ind.slug);
   return (
     <main>
       <StructuredData nodes={[serviceSchema(`${ind.name} plastic injection moulding`, ind.description, path)]} />
@@ -46,6 +49,12 @@ export default async function IndustryPage({ params }: Props) {
           <CheckList items={ind.quality} />
         </div>
       </section>
+      {photos.length > 0 && (
+        <section className="max-w-7xl mx-auto px-6 pb-12">
+          <h2 className="text-2xl font-bold text-slate-900 mb-6">{ind.name} parts from our production</h2>
+          <ProductPhotos photos={photos} linkIndustry={false} />
+        </section>
+      )}
       {projects.length > 0 && (
         <section className="max-w-7xl mx-auto px-6 pb-12">
           <h2 className="text-2xl font-bold text-slate-900 mb-6">{ind.name} case studies</h2>
