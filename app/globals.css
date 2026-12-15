@@ -73,6 +73,7 @@
 .prose-ad pre code { background: none; border: 0; padding: 0; }
 .prose-ad blockquote { border-left: 3px solid rgb(29 78 216); padding-left: 1rem; color: rgb(71 85 105); margin: 0 0 1.2rem; }
 .prose-ad table { width: 100%; border-collapse: collapse; margin: 0 0 1.4rem; font-size: 0.925rem; }
+@media (max-width: 640px) { .prose-ad table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; } }
 .prose-ad th, .prose-ad td { border-bottom: 1px solid rgb(226 232 240); padding: 0.6rem 0.75rem; text-align: left; }
 .prose-ad th { color: #0f172a; background: rgb(248 250 252); }
 .prose-ad img { border-radius: 12px; border: 1px solid rgb(226 232 240); }

@@ -112,7 +112,7 @@ export default async function BlogPostPage({
       />
 
       {post.faqs.length > 0 && (
-        <div className="-mx-6">
+        <div className="[&>section]:px-0 [&>section]:max-w-none">
           <FaqSection faqs={post.faqs} />
         </div>
       )}
