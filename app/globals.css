@@ -1,55 +1,93 @@
 @import "tailwindcss";
 
-@layer base {
-  body {
-    @apply bg-slate-950 text-slate-100 antialiased selection:bg-cyan-500 selection:text-slate-950;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  }
+/* Light industrial theme. Brand blue comes from the logo (cyan → blue). */
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-600: #2563eb;
+  --color-brand-700: #1d4ed8;
+  --color-brand-800: #1e40af;
+  --color-brand-900: #1e3a8a;
+  --color-ink: #0f172a;
 }
 
-/* Technical Grid Pattern Utility */
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-white text-slate-700 antialiased selection:bg-blue-100 selection:text-slate-900;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  h1, h2, h3, h4 { @apply text-slate-900; text-wrap: balance; }
+  :focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+}
+
+/* Faint engineering grid for hero / placeholder backgrounds */
 .bg-tech-grid {
-  background-image: linear-gradient(to right, rgba(30, 41, 59, 0.4) 1px, transparent 1px),
-                    linear-gradient(to bottom, rgba(30, 41, 59, 0.4) 1px, transparent 1px);
-  background-size: 3rem 3rem;
+  background-image: linear-gradient(to right, rgba(148, 163, 184, 0.18) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+  background-size: 2.5rem 2.5rem;
 }
 
 .bg-radial-mask {
   mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 60%, transparent 100%);
 }
+
+/* Shared buttons */
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-blue-700 px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-blue-800;
+}
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-800 transition hover:border-slate-400 hover:bg-slate-50;
+}
+.btn-whatsapp {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#1ea952] px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-[#178a43];
+}
+.eyebrow {
+  @apply text-xs font-semibold uppercase tracking-[0.14em] text-blue-700;
+}
+.card {
+  @apply rounded-xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)];
+}
+.card-link {
+  @apply rounded-xl border border-slate-200 bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-md;
+}
+
 /* Article body styling for markdown content (blog + projects) */
-.prose-ad { color: rgb(203 213 225); line-height: 1.75; font-size: 1rem; }
-.prose-ad h2 { color: #fff; font-size: 1.6rem; font-weight: 800; margin: 2.2rem 0 0.9rem; }
-.prose-ad h3 { color: #fff; font-size: 1.25rem; font-weight: 700; margin: 1.8rem 0 0.7rem; }
-.prose-ad h4 { color: #e2e8f0; font-weight: 700; margin: 1.4rem 0 0.5rem; }
-.prose-ad p { margin: 0 0 1.1rem; }
+.prose-ad { color: rgb(51 65 85); line-height: 1.8; font-size: 1.0625rem; }
+.prose-ad h2 { color: #0f172a; font-size: 1.6rem; font-weight: 800; margin: 2.4rem 0 0.9rem; line-height: 1.25; }
+.prose-ad h3 { color: #0f172a; font-size: 1.25rem; font-weight: 700; margin: 1.9rem 0 0.7rem; }
+.prose-ad h4 { color: #1e293b; font-weight: 700; margin: 1.4rem 0 0.5rem; }
+.prose-ad p { margin: 0 0 1.15rem; }
 .prose-ad ul, .prose-ad ol { margin: 0 0 1.2rem 1.3rem; }
 .prose-ad ul { list-style: disc; }
 .prose-ad ol { list-style: decimal; }
 .prose-ad li { margin: 0.35rem 0; }
-.prose-ad li::marker { color: rgb(34 211 238); }
-.prose-ad strong { color: #fff; }
-.prose-ad a { color: rgb(34 211 238); text-decoration: underline; }
-.prose-ad hr { border-color: rgb(30 41 59); margin: 2rem 0; }
-.prose-ad code { background: rgb(15 23 42); border: 1px solid rgb(30 41 59); border-radius: 4px; padding: 0.1rem 0.35rem; font-size: 0.875em; }
-.prose-ad pre { background: rgb(15 23 42); border: 1px solid rgb(30 41 59); border-radius: 12px; padding: 1rem; overflow-x: auto; margin: 0 0 1.2rem; }
+.prose-ad li::marker { color: rgb(29 78 216); }
+.prose-ad strong { color: #0f172a; }
+.prose-ad a { color: rgb(29 78 216); text-decoration: underline; text-underline-offset: 2px; }
+.prose-ad hr { border-color: rgb(226 232 240); margin: 2rem 0; }
+.prose-ad code { background: rgb(241 245 249); border: 1px solid rgb(226 232 240); border-radius: 4px; padding: 0.1rem 0.35rem; font-size: 0.875em; }
+.prose-ad pre { background: rgb(248 250 252); border: 1px solid rgb(226 232 240); border-radius: 12px; padding: 1rem; overflow-x: auto; margin: 0 0 1.2rem; }
 .prose-ad pre code { background: none; border: 0; padding: 0; }
-.prose-ad blockquote { border-left: 3px solid rgb(34 211 238); padding-left: 1rem; color: rgb(148 163 184); margin: 0 0 1.2rem; }
-.prose-ad table { width: 100%; border-collapse: collapse; margin: 0 0 1.2rem; font-size: 0.9rem; }
-.prose-ad th, .prose-ad td { border-bottom: 1px solid rgb(30 41 59); padding: 0.55rem 0.75rem; text-align: left; }
-.prose-ad th { color: #fff; }
+.prose-ad blockquote { border-left: 3px solid rgb(29 78 216); padding-left: 1rem; color: rgb(71 85 105); margin: 0 0 1.2rem; }
+.prose-ad table { width: 100%; border-collapse: collapse; margin: 0 0 1.4rem; font-size: 0.925rem; }
+.prose-ad th, .prose-ad td { border-bottom: 1px solid rgb(226 232 240); padding: 0.6rem 0.75rem; text-align: left; }
+.prose-ad th { color: #0f172a; background: rgb(248 250 252); }
+.prose-ad img { border-radius: 12px; border: 1px solid rgb(226 232 240); }
 
-/* Subtle fade-up on scroll (progressive enhancement; ignored by browsers without scroll timelines) */
+/* Subtle fade-up on scroll (progressive enhancement) */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .reveal {
       animation: reveal-up linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 40%;
+      animation-range: entry 0% entry 35%;
     }
   }
 }
 @keyframes reveal-up {
-  from { opacity: 0; transform: translateY(24px); }
+  from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: none; }
 }

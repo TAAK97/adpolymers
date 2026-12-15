@@ -54,8 +54,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-IN" className="dark">
-      <body className="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased pb-16 lg:pb-0">
+    <html lang="en-IN">
+      <body className="bg-white text-slate-700 min-h-screen flex flex-col antialiased pb-16 lg:pb-0">
         <JsonLd />
         <Navbar />
         <div className="grow">{children}</div>

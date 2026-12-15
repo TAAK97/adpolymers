@@ -34,21 +34,21 @@ export default function ServicesPage() {
         {SERVICES.map((s) => {
           const Icon = ICONS[s.slug as keyof typeof ICONS] ?? Cpu;
           return (
-            <Link key={s.slug} href={`/services/${s.slug}`} className="p-8 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-cyan-500/50 transition group block">
-              <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center mb-6 text-cyan-400">
+            <Link key={s.slug} href={`/services/${s.slug}`} className="p-8 rounded-2xl bg-white border border-slate-200 hover:border-blue-400 transition group block">
+              <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center mb-6 text-blue-700">
                 <Icon className="w-6 h-6" />
               </div>
-              <h2 className="text-2xl font-bold text-white mb-3 group-hover:text-cyan-400 transition">{s.name}</h2>
-              <p className="text-slate-400 text-sm leading-relaxed mb-6">{s.intro}</p>
-              <ul className="space-y-2 border-t border-slate-800/80 pt-6">
+              <h2 className="text-2xl font-bold text-slate-900 mb-3 group-hover:text-blue-700 transition">{s.name}</h2>
+              <p className="text-slate-600 text-sm leading-relaxed mb-6">{s.intro}</p>
+              <ul className="space-y-2 border-t border-slate-200 pt-6">
                 {s.points.slice(0, 3).map((p) => (
-                  <li key={p} className="flex items-center gap-2 text-xs font-mono text-slate-300">
-                    <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0" />
+                  <li key={p} className="flex items-center gap-2 text-xs text-slate-700">
+                    <CheckCircle2 className="w-4 h-4 text-blue-700 shrink-0" />
                     <span>{p}</span>
                   </li>
                 ))}
               </ul>
-              <span className="inline-block mt-6 text-cyan-400 text-xs font-bold font-mono">Learn more &rarr;</span>
+              <span className="inline-block mt-6 text-blue-700 text-xs font-bold">Learn more &rarr;</span>
             </Link>
           );
         })}

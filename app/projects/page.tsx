@@ -28,10 +28,10 @@ export default function ProjectsPage() {
       <PageHeader eyebrow="Case Studies" title="Injection Moulding Projects" lead="A selection of precision plastic components we have developed and manufactured for OEM customers — the problem, our solution and the result." />
       <section className="max-w-7xl mx-auto px-6 pb-16 space-y-12">
         {projects.length === 0 ? (
-          <div className="text-center py-16 bg-slate-900/40 border border-slate-800 rounded-2xl">
-            <p className="text-slate-300">New case studies are being added.</p>
+          <div className="text-center py-16 bg-slate-50 border border-slate-200 rounded-2xl">
+            <p className="text-slate-700">New case studies are being added.</p>
             <p className="text-sm text-slate-500 mt-2">
-              Meanwhile, see the parts we make for <Link className="text-cyan-400 hover:underline" href="/industries">our OEM partners</Link>.
+              Meanwhile, see the parts we make for <Link className="text-blue-700 hover:underline" href="/industries">our OEM partners</Link>.
             </p>
           </div>
         ) : (
@@ -40,7 +40,7 @@ export default function ProjectsPage() {
             if (!list.length) return null;
             return (
               <div key={ind.slug}>
-                <h2 className="text-2xl font-bold text-white mb-6"><Link href={`/industries/${ind.slug}`} className="hover:text-cyan-400">{ind.name}</Link></h2>
+                <h2 className="text-2xl font-bold text-slate-900 mb-6"><Link href={`/industries/${ind.slug}`} className="hover:text-blue-700">{ind.name}</Link></h2>
                 <div className="grid md:grid-cols-3 gap-6">{list.map((p) => <ProjectCard key={p.slug} p={p} />)}</div>
               </div>
             );

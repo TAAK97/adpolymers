@@ -66,28 +66,28 @@ export default function BlogDiscussion({ articleSlug }: { articleSlug: string })
   };
 
   return (
-    <section className="mt-12 pt-8 border-t border-slate-800">
+    <section className="mt-12 pt-8 border-t border-slate-200">
       <div className="flex items-center justify-between mb-8">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 bg-slate-900 border border-slate-800 rounded-xl text-cyan-400">
+          <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-blue-700">
             <MessageSquare className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-lg font-bold text-white tracking-tight">Technical Peer Discussions</h3>
-            <p className="text-xs text-slate-400">
+            <h3 className="text-lg font-bold text-slate-900 tracking-tight">Technical Peer Discussions</h3>
+            <p className="text-xs text-slate-600">
               Verified Q&amp;A for process engineers, quality leads, and tooling technicians.
             </p>
           </div>
         </div>
-        <span className="text-xs font-mono text-cyan-400 bg-cyan-950/50 border border-cyan-500/30 px-3 py-1 rounded-full">
+        <span className="text-xs text-blue-700 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
           {comments.length} Engineering Threads
         </span>
       </div>
 
       {/* Form to submit technical question */}
-      <form onSubmit={handleAddComment} className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 mb-8">
-        <h4 className="text-sm font-semibold text-slate-200 mb-4 flex items-center gap-2">
-          <UserCheck className="w-4 h-4 text-cyan-400" /> Post a Processing Question or Field Observation
+      <form onSubmit={handleAddComment} className="bg-white border border-slate-200 rounded-2xl p-6 mb-8">
+        <h4 className="text-sm font-semibold text-slate-800 mb-4 flex items-center gap-2">
+          <UserCheck className="w-4 h-4 text-blue-700" /> Post a Processing Question or Field Observation
         </h4>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
@@ -97,21 +97,21 @@ export default function BlogDiscussion({ articleSlug }: { articleSlug: string })
             value={author}
             onChange={(e) => setAuthor(e.target.value)}
             required
-            className="bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500"
+            className="bg-white border border-slate-200 rounded-lg px-3.5 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-600"
           />
           <input
             type="text"
             placeholder="Role (e.g. Quality Engineer)"
             value={role}
             onChange={(e) => setRole(e.target.value)}
-            className="bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500"
+            className="bg-white border border-slate-200 rounded-lg px-3.5 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-600"
           />
           <input
             type="text"
             placeholder="Company / Organization"
             value={company}
             onChange={(e) => setCompany(e.target.value)}
-            className="bg-slate-950 border border-slate-800 rounded-lg px-3.5 py-2.5 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500"
+            className="bg-white border border-slate-200 rounded-lg px-3.5 py-2.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-600"
           />
         </div>
 
@@ -121,24 +121,24 @@ export default function BlogDiscussion({ articleSlug }: { articleSlug: string })
           value={content}
           onChange={(e) => setContent(e.target.value)}
           required
-          className="w-full bg-slate-950 border border-slate-800 rounded-lg p-3.5 text-xs text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500 mb-4"
+          className="w-full bg-white border border-slate-200 rounded-lg p-3.5 text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-600 mb-4"
         />
 
         <div className="flex items-center justify-between">
-          <p className="text-[11px] font-mono text-slate-500 flex items-center gap-1">
-            <ShieldCheck className="w-3.5 h-3.5 text-cyan-500" /> Moderated technical review. No spam allowed.
+          <p className="text-[11px] text-slate-500 flex items-center gap-1">
+            <ShieldCheck className="w-3.5 h-3.5 text-blue-700" /> Moderated technical review. No spam allowed.
           </p>
 
           <button
             type="submit"
-            className="px-5 py-2.5 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold font-mono text-xs rounded-lg transition flex items-center gap-2"
+            className="px-5 py-2.5 bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs rounded-lg transition flex items-center gap-2"
           >
             <Send className="w-3.5 h-3.5" /> Submit Inquiry
           </button>
         </div>
 
         {submitted && (
-          <div className="mt-3 text-xs font-mono text-cyan-400 flex items-center gap-2">
+          <div className="mt-3 text-xs text-blue-700 flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4" /> Inquiry published to engineering board.
           </div>
         )}
@@ -147,22 +147,22 @@ export default function BlogDiscussion({ articleSlug }: { articleSlug: string })
       {/* Comment Stream */}
       <div className="space-y-4">
         {comments.map((c) => (
-          <div key={c.id} className="bg-slate-900/40 border border-slate-800/80 rounded-xl p-5 hover:border-slate-700 transition">
+          <div key={c.id} className="bg-slate-50 border border-slate-200 rounded-xl p-5 hover:border-slate-300 transition">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
-                <span className="text-sm font-bold text-white">{c.author}</span>
-                <span className="text-[11px] font-mono text-slate-400 bg-slate-950 border border-slate-800 px-2 py-0.5 rounded">
+                <span className="text-sm font-bold text-slate-900">{c.author}</span>
+                <span className="text-[11px] text-slate-600 bg-white border border-slate-200 px-2 py-0.5 rounded">
                   {c.role} {c.company ? `@ ${c.company}` : ''}
                 </span>
                 {c.verified && (
-                  <span className="flex items-center gap-1 text-[10px] font-mono text-cyan-400 bg-cyan-950/80 border border-cyan-500/30 px-2 py-0.5 rounded">
+                  <span className="flex items-center gap-1 text-[10px] text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded">
                     <ShieldCheck className="w-3 h-3" /> Verified Partner
                   </span>
                 )}
               </div>
-              <span className="text-[11px] font-mono text-slate-500">{c.date}</span>
+              <span className="text-[11px] text-slate-500">{c.date}</span>
             </div>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed font-sans">{c.content}</p>
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed font-sans">{c.content}</p>
           </div>
         ))}
       </div>

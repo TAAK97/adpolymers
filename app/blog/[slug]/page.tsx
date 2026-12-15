@@ -62,7 +62,7 @@ export default async function BlogPostPage({
       <div className="mb-8">
         <Link 
           href="/blog" 
-          className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors"
+          className="inline-flex items-center gap-2 text-sm text-slate-600 hover:text-slate-900 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           {"Back to the blog"}
@@ -71,8 +71,8 @@ export default async function BlogPostPage({
 
       {/* Header Meta */}
       <header className="mb-8 space-y-4">
-        <div className="flex flex-wrap items-center gap-4 text-xs font-semibold uppercase tracking-wider text-slate-400">
-          <span className="rounded-md bg-blue-500/10 px-2.5 py-1 text-blue-400 border border-blue-500/20">
+        <div className="flex flex-wrap items-center gap-4 text-xs font-semibold uppercase tracking-wider text-slate-600">
+          <span className="rounded-md bg-blue-50 px-2.5 py-1 text-blue-700 border border-blue-200">
             {post.category}
           </span>
           
@@ -87,17 +87,17 @@ export default async function BlogPostPage({
           </span>
         </div>
 
-        <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+        <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900">
           {post.title}
         </h1>
 
-        <p className="text-lg text-slate-300 leading-relaxed">
+        <p className="text-lg text-slate-700 leading-relaxed">
           {post.excerpt}
         </p>
 
-        <p className="text-sm text-slate-400">
+        <p className="text-sm text-slate-600">
           By{' '}
-          <Link href={`/about#${author.slug}`} className="font-semibold text-slate-200 hover:text-cyan-400">
+          <Link href={`/about#${author.slug}`} className="font-semibold text-slate-800 hover:text-blue-700">
             {author.name}
           </Link>
           , {author.role}, AD Polymers
@@ -118,20 +118,20 @@ export default async function BlogPostPage({
       )}
 
       {/* Author box */}
-      <div className="my-10 p-6 rounded-2xl bg-slate-900/60 border border-slate-800">
-        <p className="text-xs font-mono uppercase tracking-widest text-cyan-400 mb-2">About the author</p>
-        <p className="font-bold text-white">{author.name} · {author.role}</p>
-        <p className="text-sm text-slate-400 mt-2 leading-relaxed">{author.bio}</p>
+      <div className="my-10 p-6 rounded-2xl bg-white border border-slate-200">
+        <p className="text-xs uppercase tracking-widest text-blue-700 mb-2">About the author</p>
+        <p className="font-bold text-slate-900">{author.name} · {author.role}</p>
+        <p className="text-sm text-slate-600 mt-2 leading-relaxed">{author.bio}</p>
       </div>
 
       {/* Keywords Tag Cloud */}
       {post.keywords && post.keywords.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2 pt-6 border-t border-slate-800 my-8">
-          <Tag className="w-4 h-4 text-slate-400 mr-1" />
+        <div className="flex flex-wrap items-center gap-2 pt-6 border-t border-slate-200 my-8">
+          <Tag className="w-4 h-4 text-slate-600 mr-1" />
           {post.keywords.map((kw, i) => (
             <span 
               key={i} 
-              className="rounded-md bg-slate-800/80 px-2.5 py-1 text-xs text-slate-300 border border-slate-700"
+              className="rounded-md bg-slate-100 px-2.5 py-1 text-xs text-slate-700 border border-slate-300"
             >
               {kw}
             </span>

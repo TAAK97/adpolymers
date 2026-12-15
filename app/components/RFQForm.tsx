@@ -115,30 +115,30 @@ export default function RFQForm() {
 
   const inputBaseStyle = `
     mt-2 block w-full rounded-lg border px-4 py-3 text-base sm:text-sm font-normal
-    bg-slate-900 text-white placeholder-slate-400
-    border-slate-700 focus:border-blue-500 focus:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-blue-500/20
+    bg-slate-50 text-slate-900 placeholder-slate-400
+    border-slate-300 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-200
     transition-colors duration-150
   `;
 
   return (
-    <div className="mx-auto max-w-4xl p-2 sm:p-6">
-      <div className="rounded-xl border border-slate-800 bg-slate-900 p-6 shadow-xl sm:p-10 text-slate-100">
+    <div>
+      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10 text-slate-900">
         
         {submitted ? (
           <div className="flex flex-col items-center justify-center py-12 text-center">
-            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
               <svg className="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
               </svg>
             </div>
             
-            <h2 className="text-2xl font-bold tracking-tight text-white">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900">
               Request Submitted
             </h2>
             
-            <p className="mt-3 max-w-md text-sm text-slate-300 leading-relaxed">
-              Thank you, <span className="font-semibold text-white">{formData.fullName}</span>. 
-              Our technical engineering team at <span className="font-semibold text-white">AD</span> will review your details and CAD files and respond shortly.
+            <p className="mt-3 max-w-md text-sm text-slate-700 leading-relaxed">
+              Thank you, <span className="font-semibold text-slate-900">{formData.fullName}</span>. 
+              Our technical engineering team at <span className="font-semibold text-slate-900">AD</span> will review your details and CAD files and respond shortly.
             </p>
 
             <button
@@ -155,7 +155,7 @@ export default function RFQForm() {
                   additionalNotes: '',
                 });
               }}
-              className="mt-8 text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors"
+              className="mt-8 text-sm font-medium text-blue-700 hover:text-blue-700 transition-colors"
             >
               ← Submit another request
             </button>
@@ -164,24 +164,24 @@ export default function RFQForm() {
           <form onSubmit={handleSubmit} noValidate className="space-y-8">
             
             {/* Header */}
-            <div className="border-b border-slate-800 pb-6">
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+            <div className="border-b border-slate-200 pb-6">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
                 Request For Quote
               </h2>
-              <p className="mt-1.5 text-sm text-slate-400">
+              <p className="mt-1.5 text-sm text-slate-600">
                 Submit your technical specs and CAD files below for engineering review and quotation.
               </p>
             </div>
 
             {/* Section 1 */}
             <div className="space-y-5">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600">
                 01. Contact Information
               </h3>
 
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                 <div>
-                  <label htmlFor="fullName" className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                  <label htmlFor="fullName" className="block text-xs font-semibold uppercase tracking-wider text-slate-700">
                     Full Name <span className="text-rose-400">*</span>
                   </label>
                   <input
@@ -203,7 +203,7 @@ export default function RFQForm() {
                 </div>
 
                 <div>
-                  <label htmlFor="email" className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                  <label htmlFor="email" className="block text-xs font-semibold uppercase tracking-wider text-slate-700">
                     Work Email <span className="text-rose-400">*</span>
                   </label>
                   <input
@@ -225,7 +225,7 @@ export default function RFQForm() {
                 </div>
 
                 <div>
-                  <label htmlFor="company" className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                  <label htmlFor="company" className="block text-xs font-semibold uppercase tracking-wider text-slate-700">
                     Company Name <span className="text-rose-400">*</span>
                   </label>
                   <input
@@ -247,7 +247,7 @@ export default function RFQForm() {
                 </div>
 
                 <div>
-                  <label htmlFor="phone" className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                  <label htmlFor="phone" className="block text-xs font-semibold uppercase tracking-wider text-slate-700">
                     Direct Phone Number
                   </label>
                   <input
@@ -264,14 +264,14 @@ export default function RFQForm() {
             </div>
 
             {/* Section 2 */}
-            <div className="space-y-5 pt-2 border-t border-slate-800">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            <div className="space-y-5 pt-2 border-t border-slate-200">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-slate-600">
                 02. Project & CAD Specifications
               </h3>
 
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                 <div>
-                  <label htmlFor="materialRequirements" className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                  <label htmlFor="materialRequirements" className="block text-xs font-semibold uppercase tracking-wider text-slate-700">
                     Polymer / Material Grade
                   </label>
                   <input
@@ -286,7 +286,7 @@ export default function RFQForm() {
                 </div>
 
                 <div>
-                  <label htmlFor="estimatedVolume" className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                  <label htmlFor="estimatedVolume" className="block text-xs font-semibold uppercase tracking-wider text-slate-700">
                     Estimated Production Volume
                   </label>
                   <input
@@ -303,16 +303,16 @@ export default function RFQForm() {
 
               {/* CAD Upload Field */}
               <div>
-                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                <label className="block text-xs font-semibold uppercase tracking-wider text-slate-700">
                   Upload CAD / Drawing File (.step, .stp, .iges, .stl, .dwg, .pdf)
                 </label>
-                <div className="mt-2 flex items-center justify-center rounded-lg border-2 border-dashed border-slate-700 bg-slate-950/50 p-6 transition-colors hover:border-blue-500">
+                <div className="mt-2 flex items-center justify-center rounded-lg border-2 border-dashed border-slate-300 bg-white p-6 transition-colors hover:border-blue-500">
                   <div className="text-center">
-                    <svg className="mx-auto h-10 w-10 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="mx-auto h-10 w-10 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                     </svg>
-                    <div className="mt-3 flex text-sm text-slate-300">
-                      <label htmlFor="cadFile" className="relative cursor-pointer rounded-md font-semibold text-blue-400 focus-within:outline-none hover:text-blue-300">
+                    <div className="mt-3 flex text-sm text-slate-700">
+                      <label htmlFor="cadFile" className="relative cursor-pointer rounded-md font-semibold text-blue-700 focus-within:outline-none hover:text-blue-700">
                         <span>Click to upload CAD file</span>
                         <input
                           id="cadFile"
@@ -323,18 +323,18 @@ export default function RFQForm() {
                           className="sr-only"
                         />
                       </label>
-                      <p className="pl-1 text-slate-400">or drag and drop</p>
+                      <p className="pl-1 text-slate-600">or drag and drop</p>
                     </div>
                     <p className="mt-1 text-xs text-slate-500">
                       Supports STEP, IGES, STL, DWG, PDF, or ZIP (Max 25MB)
                     </p>
                     {cadFile && (
-                      <div className="mt-3 inline-flex items-center gap-2 rounded-md bg-blue-500/10 px-3 py-1.5 text-xs font-medium text-blue-400 border border-blue-500/20">
+                      <div className="mt-3 inline-flex items-center gap-2 rounded-md bg-blue-50 px-3 py-1.5 text-xs font-medium text-blue-700 border border-blue-200">
                         <span>📎 {cadFile.name} ({(cadFile.size / 1024 / 1024).toFixed(2)} MB)</span>
                         <button
                           type="button"
                           onClick={() => setCadFile(null)}
-                          className="text-slate-400 hover:text-rose-400"
+                          className="text-slate-600 hover:text-rose-400"
                         >
                           ✕
                         </button>
@@ -345,7 +345,7 @@ export default function RFQForm() {
               </div>
 
               <div>
-                <label htmlFor="additionalNotes" className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+                <label htmlFor="additionalNotes" className="block text-xs font-semibold uppercase tracking-wider text-slate-700">
                   Engineering Notes & Specifications
                 </label>
                 <textarea
@@ -365,7 +365,7 @@ export default function RFQForm() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-lg bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-md transition-all hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 disabled:opacity-60"
+                className="w-full rounded-lg bg-blue-700 px-6 py-3.5 text-sm font-semibold text-white shadow-md transition-all hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-300 disabled:opacity-60"
               >
                 {loading ? 'Uploading & Submitting...' : 'Submit Request For Quote'}
               </button>

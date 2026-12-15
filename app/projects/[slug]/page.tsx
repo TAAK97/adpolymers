@@ -57,35 +57,35 @@ export default async function ProjectPage({ params }: Props) {
       <Breadcrumbs crumbs={[{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects' }, { name: p.title, path }]} />
       <article className="max-w-7xl mx-auto px-6 pt-8 pb-16 grid lg:grid-cols-3 gap-10">
         <div className="lg:col-span-2">
-          <span className="text-xs font-mono font-bold uppercase tracking-widest text-cyan-400">Case study · {ind?.name ?? p.industry}</span>
-          <h1 className="text-4xl font-black text-white mt-2 mb-4 leading-tight">{p.title}</h1>
-          <p className="text-lg text-slate-300 mb-8">{p.summary}</p>
+          <span className="text-xs font-bold uppercase tracking-widest text-blue-700">Case study · {ind?.name ?? p.industry}</span>
+          <h1 className="text-4xl font-black text-slate-900 mt-2 mb-4 leading-tight">{p.title}</h1>
+          <p className="text-lg text-slate-700 mb-8">{p.summary}</p>
           {p.images[0] && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={p.images[0].src} alt={p.images[0].alt} className="rounded-2xl border border-slate-800 mb-8 w-full" />
+            <img src={p.images[0].src} alt={p.images[0].alt} className="rounded-2xl border border-slate-200 mb-8 w-full" />
           )}
           <div className="prose-ad" dangerouslySetInnerHTML={{ __html: markdownToHtml(p.content) }} />
           {p.images.length > 1 && (
             <div className="grid sm:grid-cols-2 gap-4 mt-8">
               {p.images.slice(1).map((im) => (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img key={im.src} src={im.src} alt={im.alt} loading="lazy" className="rounded-xl border border-slate-800" />
+                <img key={im.src} src={im.src} alt={im.alt} loading="lazy" className="rounded-xl border border-slate-200" />
               ))}
             </div>
           )}
         </div>
-        <aside className="lg:sticky lg:top-24 self-start p-6 rounded-2xl bg-slate-900/60 border border-slate-800">
-          <h2 className="text-sm font-bold uppercase tracking-widest text-white mb-4">Project facts</h2>
+        <aside className="lg:sticky lg:top-24 self-start p-6 rounded-2xl bg-white border border-slate-200">
+          <h2 className="text-sm font-bold uppercase tracking-widest text-slate-900 mb-4">Project facts</h2>
           <dl className="space-y-3 text-sm">
-            {ind && <div><dt className="text-slate-500 text-xs uppercase">Industry</dt><dd><Link className="text-cyan-400" href={`/industries/${ind.slug}`}>{ind.name}</Link></dd></div>}
-            {facts.filter(([, v]) => v).map(([k, v]) => <div key={k}><dt className="text-slate-500 text-xs uppercase">{k}</dt><dd className="text-slate-200">{v}</dd></div>)}
+            {ind && <div><dt className="text-slate-500 text-xs uppercase">Industry</dt><dd><Link className="text-blue-700" href={`/industries/${ind.slug}`}>{ind.name}</Link></dd></div>}
+            {facts.filter(([, v]) => v).map(([k, v]) => <div key={k}><dt className="text-slate-500 text-xs uppercase">{k}</dt><dd className="text-slate-800">{v}</dd></div>)}
           </dl>
-          <Link href="/contact" className="mt-6 block text-center bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold py-3 rounded-xl transition">Need a similar part?</Link>
+          <Link href="/contact" className="mt-6 block text-center bg-blue-700 hover:bg-blue-800 text-white font-extrabold py-3 rounded-xl transition">Need a similar part?</Link>
         </aside>
       </article>
       {related.length > 0 && (
         <section className="max-w-7xl mx-auto px-6 pb-16">
-          <h2 className="text-2xl font-bold text-white mb-6">Related projects</h2>
+          <h2 className="text-2xl font-bold text-slate-900 mb-6">Related projects</h2>
           <div className="grid md:grid-cols-3 gap-6">{related.map((q) => <ProjectCard key={q.slug} p={q} />)}</div>
         </section>
       )}

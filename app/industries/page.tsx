@@ -21,22 +21,22 @@ export default function IndustriesPage() {
       />
       <section className="max-w-7xl mx-auto px-6 pb-20 space-y-8">
         {INDUSTRIES.map((ind) => (
-          <Link key={ind.slug} href={`/industries/${ind.slug}`} className="p-8 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-cyan-500/50 transition grid md:grid-cols-3 gap-6 items-center group">
+          <Link key={ind.slug} href={`/industries/${ind.slug}`} className="p-8 rounded-2xl bg-white border border-slate-200 hover:border-blue-400 transition grid md:grid-cols-3 gap-6 items-center group">
             <div>
-              <span className="text-xs font-mono font-bold text-cyan-400 uppercase tracking-widest">{ind.name}</span>
-              <h2 className="text-3xl font-black text-white mt-1 group-hover:text-cyan-400 transition">{ind.client ?? ind.h1}</h2>
-              <p className="text-xs text-slate-400 mt-2">{ind.parts.slice(0, 3).join(', ')}.</p>
+              <span className="text-xs font-bold text-blue-700 uppercase tracking-widest">{ind.name}</span>
+              <h2 className="text-3xl font-black text-slate-900 mt-1 group-hover:text-blue-700 transition">{ind.client ?? ind.h1}</h2>
+              <p className="text-xs text-slate-600 mt-2">{ind.parts.slice(0, 3).join(', ')}.</p>
             </div>
             <div className="md:col-span-2 space-y-3">
-              <div className="flex items-start gap-2 text-sm text-slate-300">
-                <CheckCircle2 className="w-5 h-5 text-cyan-400 shrink-0 mt-0.5" />
+              <div className="flex items-start gap-2 text-sm text-slate-700">
+                <CheckCircle2 className="w-5 h-5 text-blue-700 shrink-0 mt-0.5" />
                 <span><strong>Materials:</strong> {ind.materials.join(', ')}.</span>
               </div>
-              <div className="flex items-start gap-2 text-sm text-slate-300">
-                <CheckCircle2 className="w-5 h-5 text-cyan-400 shrink-0 mt-0.5" />
+              <div className="flex items-start gap-2 text-sm text-slate-700">
+                <CheckCircle2 className="w-5 h-5 text-blue-700 shrink-0 mt-0.5" />
                 <span><strong>Quality control:</strong> {ind.quality.join(' · ')}.</span>
               </div>
-              <span className="inline-block text-cyan-400 text-xs font-bold font-mono">View {ind.name.toLowerCase()} capabilities &rarr;</span>
+              <span className="inline-block text-blue-700 text-xs font-bold">View {ind.name.toLowerCase()} capabilities &rarr;</span>
             </div>
           </Link>
         ))}

@@ -30,17 +30,17 @@ export default async function ServicePage({ params }: Props) {
       <PageHeader eyebrow="Service" title={s.h1} lead={s.intro} cta={{ href: '/contact', label: 'Request a Quote' }} />
       <section className="max-w-7xl mx-auto px-6 pb-12 grid lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-10">
-          <div className="p-8 rounded-2xl bg-slate-900/60 border border-slate-800">
-            <h2 className="text-xl font-bold text-white mb-5">What we offer</h2>
+          <div className="p-8 rounded-2xl bg-white border border-slate-200">
+            <h2 className="text-xl font-bold text-slate-900 mb-5">What we offer</h2>
             <CheckList items={s.points} />
           </div>
           {s.process && (
-            <div className="p-8 rounded-2xl bg-slate-900/60 border border-slate-800">
-              <h2 className="text-xl font-bold text-white mb-5">How a project runs</h2>
+            <div className="p-8 rounded-2xl bg-white border border-slate-200">
+              <h2 className="text-xl font-bold text-slate-900 mb-5">How a project runs</h2>
               <ol className="grid sm:grid-cols-2 gap-4">
                 {s.process.map((step, i) => (
-                  <li key={step} className="flex gap-3 text-sm text-slate-300">
-                    <span className="w-7 h-7 shrink-0 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-mono text-xs flex items-center justify-center">{i + 1}</span>
+                  <li key={step} className="flex gap-3 text-sm text-slate-700">
+                    <span className="w-7 h-7 shrink-0 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 text-xs flex items-center justify-center">{i + 1}</span>
                     {step}
                   </li>
                 ))}
@@ -49,16 +49,16 @@ export default async function ServicePage({ params }: Props) {
           )}
         </div>
         <aside className="space-y-6">
-          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800">
-            <h2 className="text-sm font-bold uppercase tracking-widest text-white mb-4">Industries served</h2>
+          <div className="p-6 rounded-2xl bg-white border border-slate-200">
+            <h2 className="text-sm font-bold uppercase tracking-widest text-slate-900 mb-4">Industries served</h2>
             <ul className="space-y-2 text-sm">
-              {INDUSTRIES.map((i) => <li key={i.slug}><Link className="text-slate-300 hover:text-cyan-400" href={`/industries/${i.slug}`}>{i.name} components</Link></li>)}
+              {INDUSTRIES.map((i) => <li key={i.slug}><Link className="text-slate-700 hover:text-blue-700" href={`/industries/${i.slug}`}>{i.name} components</Link></li>)}
             </ul>
           </div>
-          <div className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800">
-            <h2 className="text-sm font-bold uppercase tracking-widest text-white mb-4">Other services</h2>
+          <div className="p-6 rounded-2xl bg-white border border-slate-200">
+            <h2 className="text-sm font-bold uppercase tracking-widest text-slate-900 mb-4">Other services</h2>
             <ul className="space-y-2 text-sm">
-              {SERVICES.filter((o) => o.slug !== s.slug).map((o) => <li key={o.slug}><Link className="text-slate-300 hover:text-cyan-400" href={`/services/${o.slug}`}>{o.name}</Link></li>)}
+              {SERVICES.filter((o) => o.slug !== s.slug).map((o) => <li key={o.slug}><Link className="text-slate-700 hover:text-blue-700" href={`/services/${o.slug}`}>{o.name}</Link></li>)}
             </ul>
           </div>
         </aside>
