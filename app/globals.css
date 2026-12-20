@@ -42,7 +42,7 @@
   @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-800 transition hover:border-slate-400 hover:bg-slate-50;
 }
 .btn-whatsapp {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#1ea952] px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-[#178a43];
+  @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#15803d] px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-[#166534];
 }
 .eyebrow {
   @apply text-xs font-semibold uppercase tracking-[0.14em] text-blue-700;
