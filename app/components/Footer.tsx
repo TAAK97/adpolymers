@@ -8,7 +8,7 @@ const linkCls = 'text-slate-400 hover:text-white transition';
 
 export default function Footer() {
   return (
-    <footer className="bg-slate-950 text-slate-400 text-sm">
+    <footer className="bg-slate-950 text-slate-400 text-sm pb-16 lg:pb-0">
       <div className="max-w-7xl mx-auto px-6 pt-16 pb-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
         <div className="sm:col-span-2 lg:col-span-3 space-y-5">
           <Link href="/" className="flex items-center gap-3">
@@ -17,7 +17,7 @@ export default function Footer() {
               AD <span className="text-cyan-300">Polymers</span>
             </span>
           </Link>
-          <p className="leading-relaxed max-w-sm">
+          <p className="leading-relaxed max-w-sm text-slate-400">
             Precision small-part plastic injection moulding, insert moulding and in-house tooling in {SITE.city}, {SITE.state}, for automotive, water-filtration and hardware OEMs across India.
           </p>
           <p className="inline-flex items-center gap-2 text-xs font-medium text-slate-300 bg-slate-900 px-3 py-1.5 rounded-md border border-slate-800">
@@ -83,7 +83,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-slate-800/80">
-        <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col sm:flex-row gap-2 justify-between text-xs text-slate-500">
+        <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col sm:flex-row gap-2 justify-between text-xs text-slate-400">
           <p>&copy; {new Date().getFullYear()} AD Polymers. All rights reserved.</p>
           <p>Plastic injection moulding manufacturer · {SITE.city}, {SITE.state}</p>
         </div>
