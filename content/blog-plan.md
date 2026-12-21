@@ -9,7 +9,7 @@ Reorder, add or remove topics freely. Keep one line per topic: `- [ ] Title | ma
 - [x] SAN vs Polycarbonate for Clear Water Filter Housings | SAN vs polycarbonate | /materials/san-moulding, /materials/polycarbonate-pc, /industries/water-filtration-components → `san-vs-polycarbonate-water-filter-housings`
 - [x] Food-Grade Plastics for Water Purifier Parts: What Buyers Should Ask | food grade plastic for water purifier | /industries/water-filtration-components → `food-grade-plastic-for-water-purifier-parts`
 - [x] ABS vs PP for Small Housings and Covers | ABS vs PP | /materials/abs-injection-moulding, /materials/polypropylene-pp → `abs-vs-pp-small-housings-covers`
-- [ ] Choosing a Flame-Retardant Plastic for Electrical Parts (UL94 Explained) | UL94 V-0 plastic | /industries/electronics-enclosures
+- [x] Choosing a Flame-Retardant Plastic for Electrical Parts (UL94 Explained) | UL94 V-0 plastic | /industries/electronics-enclosures → `ul94-v0-plastic-electrical-parts`
 
 ## Processes and design
 - [ ] Insert Moulding vs Heat Staking for Threaded Brass Inserts | insert moulding vs heat staking | /services/insert-moulding
