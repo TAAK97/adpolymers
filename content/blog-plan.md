@@ -12,7 +12,7 @@ Reorder, add or remove topics freely. Keep one line per topic: `- [ ] Title | ma
 - [ ] Choosing a Flame-Retardant Plastic for Electrical Parts (UL94 Explained) | UL94 V-0 plastic | /industries/electronics-enclosures
 
 ## Processes and design
-- [ ] Insert Moulding vs Heat Staking for Threaded Brass Inserts | insert moulding vs heat staking | /services/insert-moulding
+- [x] Insert Moulding vs Heat Staking for Threaded Brass Inserts | insert moulding vs heat staking | /services/insert-moulding → `insert-moulding-vs-heat-staking-brass-inserts`
 - [ ] Wall Thickness Rules for Injection Moulded Parts | injection moulding wall thickness | /services/plastic-injection-moulding
 - [ ] Draft Angles in Injection Moulding: How Much Is Enough? | draft angle injection moulding | /services/tooling-and-mould-design
 - [ ] Designing Snap-Fit Clips That Don't Break | snap fit design plastic | /industries/automotive-plastic-components
