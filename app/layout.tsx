@@ -55,7 +55,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en-IN">
-      <body className="bg-white text-slate-700 min-h-screen flex flex-col antialiased pb-16 lg:pb-0">
+      <body className="bg-white text-slate-700 min-h-screen flex flex-col antialiased">
         <JsonLd />
         <Navbar />
         <div className="grow">{children}</div>
